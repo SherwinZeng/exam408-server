@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: exam408-gateway
+  cloud:
+    nacos:
+      server-addr: localhost:8848
+      username: nacos
+      password: zxr18072164990
+      discovery:
+        enabled: true
+      config:
+        enabled: true
+        file-extension: yaml
+        refresh-enabled: true
+  config:
+    import: optional:nacos:${spring.application.name}.yaml

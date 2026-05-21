@@ -1,0 +1,67 @@
+services:
+  nacos:
+    image: nacos/nacos-server:latest
+    container_name: exam408-nacos
+    restart: always
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+      - "9849:9849"
+      - "8080:8080"
+    environment:
+      - MODE=standalone
+      - PREFER_HOST_MODE=hostname
+      - JVM_XMS=512m
+      - JVM_XMX=1024m
+      - NACOS_AUTH_ENABLE=true
+      - NACOS_AUTH_TOKEN=UGF5bG9hZCBjbHVlIGlzIGEgdGVhbSBvZiBzbWFsbD8K
+      - NACOS_AUTH_IDENTITY_KEY=serverIdentity
+      - NACOS_AUTH_IDENTITY_VALUE=exam408
+    networks:
+      - exam408-network
+
+  sentinel:
+    image: bladex/sentinel-dashboard:1.8.6
+    container_name: exam408-sentinel
+    restart: always
+    ports:
+      - "8858:8858"
+    environment:
+      - JAVA_OPTS=-Dserver.port=8858 -Dcsp.sentinel.dashboard.server=localhost:8858 -Dproject.name=sentinel-dashboard
+    networks:
+      - exam408-network
+
+  mysql:
+    image: mysql:8.0
+    container_name: exam408-mysql
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: exam408_oauth2
+      MYSQL_USER: exam408
+      MYSQL_PASSWORD: 123456
+      TZ: Asia/Shanghai
+    volumes:
+      - ./mysql/data:/var/lib/mysql
+      - ./mysql/conf:/etc/mysql/conf.d
+      - ./mysql/logs:/var/log/mysql
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+8:00
+      - --max_connections=1000
+      - --max_allowed_packet=128M
+    networks:
+      - exam408-network
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      timeout: 20s
+      retries: 10
+
+
+networks:
+  exam408-network:
+    driver: bridge

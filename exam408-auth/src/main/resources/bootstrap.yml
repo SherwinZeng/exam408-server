@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: exam408-oauth2-server
+  cloud:
+    nacos:
+      server-addr: localhost:8848
+      username: nacos
+      password: zxr18072164990
+      discovery:
+        enabled: true
+      config:
+        enabled: true
+        file-extension: yaml
+        refresh-enabled: true
+  config:
+    import: optional:nacos:${spring.application.name}.yaml
+
+jwt:
+  sign-key: exam408-local-default-key
+  token-validity: 3600
+  refresh-token-validity: 86400
+
+logging:
+  level:
+    com.alibaba.nacos: WARN
+    com.exam408: INFO

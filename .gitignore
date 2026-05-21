@@ -1,0 +1,57 @@
+# ============== IDE 本地配置 ==============
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath/
+.project/
+
+# ============== 编译产物 ==============
+target/
+build/
+out/
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# ============== 日志 & 运行时文件 ==============
+logs/
+*.log
+log/
+*.log.*
+nohup.out
+
+# ============== Docker 数据卷 ==============
+mysql/
+postgres/
+redis/
+data/
+docker-volume/
+
+# ============== 系统文件 ==============
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ============== 敏感配置 ==============
+application-local.yml
+application-local.properties
+.env
+*.key
+*.pem
+*.jks
+
+# ============== Maven 本地缓存 ==============
+.mvn/
+mvnw
+mvnw.cmd
