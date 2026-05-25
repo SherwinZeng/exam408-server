@@ -18,7 +18,6 @@ spring:
 jwt:
   sign-key: exam408-local-default-key
   token-validity: 3600
-  refresh-token-validity: 86400
 
 logging:
   level:
